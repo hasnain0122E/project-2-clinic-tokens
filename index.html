@@ -1,8 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #1d2330; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; }
+    input, button { font: inherit; padding: 8px 12px; }
+    button { cursor: pointer; }
+    #call-next { margin-top: 16px; }
+    #message { min-height: 1.5em; font-weight: 600; }
+    #message.ok { color: #146c2e; }
+    #message.error { color: #b3261e; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d5d9e0; }
+    tr.cancelled td { color: #6b7280; }
+    tr.called td { background: #eef6ee; }
+  </style>
+</head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <form id="book-form">
+    <label>Patient name <input id="name" autocomplete="off"></label>
+    <label>Phone number <input id="phone" inputmode="tel" autocomplete="off"></label>
+    <button type="submit">Book token</button>
+  </form>
+
+  <button type="button" id="call-next">Call next patient</button>
+  <p id="message" role="status"></p>
+
+  <h2>All tokens</h2>
+  <p id="empty">No tokens yet.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="token-list"></tbody>
+    </table>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
