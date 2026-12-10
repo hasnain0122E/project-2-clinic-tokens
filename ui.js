@@ -15,6 +15,38 @@ const phoneInput = document.getElementById("phone");
 const message = document.getElementById("message");
 const tokenList = document.getElementById("token-list");
 const emptyNote = document.getElementById("empty");
+const nowServing = document.getElementById("now-serving");
+
+// R8: tokens whose full phone is showing. Not saved, so a refresh hides them all.
+const shownPhones = new Set();
+
+function phoneCell(t) {
+  const shown = shownPhones.has(t.token);
+  const cell = document.createElement("td");
+  const number = document.createElement("span");
+  number.textContent = shown ? t.phone : maskPhone(t.phone);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "toggle-phone";
+  button.textContent = shown ? "Hide" : "Show";
+  button.addEventListener("click", () => {
+    if (shown) shownPhones.delete(t.token);
+    else shownPhones.add(t.token);
+    showTokens();
+  });
+
+  cell.appendChild(number);
+  cell.appendChild(button);
+  return cell;
+}
+
+function textCell(value) {
+  const cell = document.createElement("td");
+  // textContent shows names as plain text, never as HTML
+  cell.textContent = value;
+  return cell;
+}
 
 // R6: show a clear message, green when it worked and red when refused
 function showMessage(result, successText) {
@@ -24,6 +56,8 @@ function showMessage(result, successText) {
 
 function showTokens() {
   const tokens = clinic.getTokens();
+  // R8: the large number patients look at
+  nowServing.textContent = clinic.nowServing() ?? "-";
   emptyNote.hidden = tokens.length > 0;
   tokenList.textContent = "";
 
@@ -31,12 +65,10 @@ function showTokens() {
     const row = document.createElement("tr");
     row.className = t.status;
 
-    // textContent shows names as plain text, never as HTML
-    for (const value of [t.token, t.name, t.phone, t.status]) {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
-    }
+    row.appendChild(textCell(t.token));
+    row.appendChild(textCell(t.name));
+    row.appendChild(phoneCell(t));
+    row.appendChild(textCell(t.status));
 
     const actionCell = document.createElement("td");
     if (t.status === "waiting") {

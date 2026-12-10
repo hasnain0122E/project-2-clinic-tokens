@@ -1,4 +1,12 @@
 // The clinic rules only. No page code and no localStorage here.
+
+// R8: hide every digit except the last 3. Very short numbers are fully hidden.
+function maskPhone(phone) {
+  const digits = String(phone).replace(/[ -]/g, "");
+  const shown = digits.length > 3 ? digits.slice(-3) : "";
+  return "•".repeat(digits.length - shown.length) + shown;
+}
+
 function createClinic({ limit = 20, tokens = [] } = {}) {
   const list = tokens.map(t => ({ ...t }));
 
@@ -59,9 +67,15 @@ function createClinic({ limit = 20, tokens = [] } = {}) {
     return { ok: true, token: next.token };
   }
 
+  // R8: calls always go upwards, so the highest called token is the latest one
+  function nowServing() {
+    const called = list.filter(t => t.status === "called").map(t => t.token);
+    return called.length ? Math.max(...called) : null;
+  }
+
   function getTokens() {
     return list.map(t => ({ ...t }));
   }
 
-  return { book, cancel, callNext, getTokens };
+  return { book, cancel, callNext, nowServing, getTokens };
 }

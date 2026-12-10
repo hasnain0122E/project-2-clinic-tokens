@@ -11,6 +11,10 @@
     input, button { font: inherit; padding: 8px 12px; }
     button { cursor: pointer; }
     #call-next { margin-top: 16px; }
+    #serving { text-align: center; background: #eef6ee; border-radius: 8px; padding: 12px; margin-bottom: 24px; }
+    #serving h2 { margin: 0; }
+    #now-serving { margin: 0; font-size: 7rem; font-weight: 700; line-height: 1.1; }
+    .toggle-phone { font-size: 0.8rem; padding: 2px 8px; margin-left: 8px; }
     #message { min-height: 1.5em; font-weight: 600; }
     #message.ok { color: #146c2e; }
     #message.error { color: #b3261e; }
@@ -23,6 +27,11 @@
 </head>
 <body>
   <h1>Clinic Tokens</h1>
+
+  <section id="serving" aria-live="polite">
+    <h2>Now serving</h2>
+    <p id="now-serving">-</p>
+  </section>
 
   <form id="book-form">
     <label>Patient name <input id="name" autocomplete="off"></label>

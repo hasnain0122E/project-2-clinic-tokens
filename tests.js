@@ -29,4 +29,12 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) Now serving shows the token called most recently", () => {
+  const c = clinic(3); equal(c.nowServing(), null, "Before any call");
+  c.callNext(); equal(c.nowServing(), 1, "After one call");
+  c.callNext(); equal(c.nowServing(), 2, "After two calls");
+});
+test("T10 (R8) Phone numbers are masked except the last 3 digits", () => {
+  equal(maskPhone("0300-1234567"), "••••••••567", "Long number");
+  equal(maskPhone("12"), "••", "Short number");
+});
